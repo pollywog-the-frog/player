@@ -24,5 +24,15 @@ tools/
 *test*
 *.webm
 
+# Nuitka
+nuitka-crash-report.xml
+
+# IDE files
+.zed/
+.idea/
+
+# Ruff
+.ruff_cache
+
 # Env vars
 .env

@@ -1,6 +1,18 @@
-from PySide6.QtWidgets import QWidget, QLabel, QLineEdit, QVBoxLayout, QHBoxLayout, QStackedWidget, QPushButton, QMainWindow, QSizePolicy
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QMainWindow,
+    QPushButton,
+    QSizePolicy,
+    QStackedWidget,
+    QVBoxLayout,
+    QWidget,
+)
 
 from Player.core.mediastream import MediaStream
+
 
 class DirectURLPage(QWidget):
     def __init__(self, stack: QStackedWidget, main_window: QMainWindow):
@@ -16,6 +28,8 @@ class DirectURLPage(QWidget):
 
         # Define label and input field
         label = QLabel('Enter a URL')
+        label.setAlignment(Qt.AlignCenter)
+        label.setObjectName('title')
         self.input = QLineEdit()
 
         # Define button container and layout
@@ -59,7 +73,7 @@ class DirectURLPage(QWidget):
 
         # Define stream
         stream = MediaStream(url)
-        
+
         # Initialize media on display and controls
         self.main_window.display_frame.video_controls.control_bar.initializeMetaData(stream)
         self.main_window.controls.initalize_media(stream)

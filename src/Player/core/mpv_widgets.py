@@ -1,18 +1,19 @@
-from PySide6.QtCore import Qt, QTimer, QMetaObject, Slot, Signal, Property
+# AMDG
+
+import ctypes
+
+from mpv import MPV, MpvGlGetProcAddressFn, MpvRenderContext
+from OpenGL import EGL, GL
+from PySide6.QtCore import Property, QMetaObject, Qt, QTimer, Signal, Slot
+from PySide6.QtGui import QKeyEvent, QMouseEvent
 from PySide6.QtOpenGLWidgets import QOpenGLWidget
 from PySide6.QtWidgets import QMainWindow
-from PySide6.QtGui import QMouseEvent, QKeyEvent
 
 from Player.core.mediastream import MediaStream
 from Player.core.mpvstatus import MpvStatus
 from Player.core.qtmpvstatus import QtMpvStatus
 from Player.ui.components.vid_controls import VideoControls
 
-from OpenGL import GL, EGL
-
-from mpv import MPV, MpvRenderContext, MpvGlGetProcAddressFn
-
-import ctypes
 
 def get_process_address(_, name):
     address = EGL.eglGetProcAddress(name.decode('utf-8'))
@@ -86,7 +87,7 @@ class MpvDisplay(QOpenGLWidget):
             self.ctx.render(flip_y=True, opengl_fbo={'w': int(width), 'h': int(height), 'fbo': fbo})
             return True
         return False
-    
+
     @Slot()
     def maybe_update(self) -> None:
         if self.main_window.isMinimized():
@@ -117,7 +118,7 @@ class MpvDisplay(QOpenGLWidget):
     #     if self.main_window.status.playing:
     #         self.timer.start()
     #     return super().mouseMoveEvent(event)
-        
+
     # def resizeEvent(self, e):
     #     self.video_controls.setGeometry(self.rect())
     #     return super().resizeEvent(e)
@@ -150,11 +151,15 @@ class MpvControls():
     def play_all(self) -> None:
         try:
             self.stream.played_all = False
-            self._player.play(self.stream.url)
+            self._player.loadfile(
+                self.stream.video_url,
+                audio_file=self.stream.audio_url,
+            )
+            self._player.play()
             self.stream.played_all = True
         except AttributeError:
             pass
-    
+
     def play_video(self) -> None:
         try:
             self._player.play(self.stream.video_url)
@@ -169,7 +174,7 @@ class MpvControls():
 
     def cycle_pause(self):
         self._player.command('cycle', 'pause')
-    
+
     def stop(self) -> None:
         self._player.stop()
 
@@ -178,7 +183,7 @@ class MpvControls():
             self._player.command('seek', val, 'absolute-percent')
         else:
             self._player.command('seek', val, 'relative')
-    
+
     def terminate(self) -> None:
         self._player.terminate()
 

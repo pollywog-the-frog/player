@@ -1,8 +1,9 @@
-from PySide6.QtCore import Qt, QTimer, QElapsedTimer, QPoint, Signal, Slot
-from PySide6.QtWidgets import QFrame, QWidget, QGridLayout
+from PySide6.QtCore import QElapsedTimer, QPoint, Qt, QTimer, Signal, Slot
+from PySide6.QtWidgets import QFrame, QGridLayout, QWidget
 
 from Player.core.mpv_widgets import MpvDisplay
 from Player.ui.components.vid_controls import VideoControls
+
 
 class DisplayFrame(QFrame):
 
@@ -85,7 +86,7 @@ class DisplayFrame(QFrame):
     
     def mouseReleaseEvent(self, event):
         if event.button() == Qt.LeftButton:
-            if self.pauseclick_timer.elapsed() < 900:
+            if self.pauseclick_timer.elapsed() < 500:
                 self.main_window.controls.cycle_pause()
         return super().mouseReleaseEvent(event)
     

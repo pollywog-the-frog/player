@@ -1,5 +1,6 @@
 from mpv import MPV
 
+
 class MpvStatus():
     def __init__(self, instance: MPV, on_change=None):
         # Add instance to self

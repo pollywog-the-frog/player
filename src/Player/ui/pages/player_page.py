@@ -1,13 +1,21 @@
-from PySide6.QtWidgets import QWidget, QStackedWidget, QMainWindow, QVBoxLayout, QPushButton
+import mpv
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon, QMouseEvent
 from PySide6.QtMultimediaWidgets import QVideoWidget
-from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
+    QMainWindow,
+    QPushButton,
+    QStackedWidget,
+    QVBoxLayout,
+    QWidget,
+)
+
 from Player.core.mediastream import MediaStream
-import mpv
 from Player.core.mpv_widgets import MpvWidget
+from Player.ui.components.direct_url_button import DirectUrlButton
 from Player.ui.components.nav_bar import NavBar
 from Player.ui.components.search_button import SearchButton
-from Player.ui.components.direct_url_button import DirectUrlButton
+
 
 class PlayerPage(QWidget):
     def __init__(self, stack: QStackedWidget, main_window: QMainWindow) -> None:

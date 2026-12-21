@@ -1,8 +1,16 @@
-import os
-
-from PySide6.QtWidgets import QWidget, QStackedWidget, QMainWindow, QVBoxLayout, QHBoxLayout, QPushButton
 from PySide6.QtCore import QSize
 from PySide6.QtGui import QIcon
+from PySide6.QtWidgets import (
+    QHBoxLayout,
+    QMainWindow,
+    QPushButton,
+    QStackedWidget,
+    QVBoxLayout,
+    QWidget,
+)
+
+from Player import paths
+
 
 class HomePage(QWidget):
     def __init__(self, stack: QStackedWidget, main_window: QMainWindow):
@@ -17,7 +25,7 @@ class HomePage(QWidget):
 
         # Define list container
         container = QWidget()
-        
+
         # Define the vertical layout
         v_layout = QVBoxLayout(container)
 
@@ -25,10 +33,10 @@ class HomePage(QWidget):
         self.stack = stack
 
         # Define buttons
-        ytsearch_button = QPushButton(QIcon(os.path.join(os.getenv("SVG_PATH"), "magnifying-glass.svg")), "Search Youtube for media")
+        ytsearch_button = QPushButton(QIcon(str((paths.RESOURCES) / "svg/magnifying-glass.svg")), "Search Youtube for media")
         ytsearch_button.setIconSize(QSize(35,35))
         ytsearch_button.clicked.connect(lambda: self.stack.setCurrentWidget(self.main_window.ytsearch_page))
-        direct_url_button = QPushButton(QIcon(os.path.join(os.getenv("SVG_PATH"), "link.svg")), "Enter a direct URL to media")
+        direct_url_button = QPushButton(QIcon(str((paths.RESOURCES) / "svg/link.svg")), "Enter a direct URL to media")
         direct_url_button.setIconSize(QSize(35,35))
         direct_url_button.clicked.connect(lambda: self.stack.setCurrentWidget(self.main_window.direct_url_page))
 

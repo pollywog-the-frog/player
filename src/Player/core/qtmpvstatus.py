@@ -1,8 +1,8 @@
 from mpv import MPV
-
 from PySide6.QtCore import QObject, Signal
 
 from Player.core.mpvstatus import MpvStatus
+
 
 class QtMpvStatus(QObject):
 

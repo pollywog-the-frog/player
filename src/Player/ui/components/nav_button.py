@@ -1,5 +1,6 @@
-from PySide6.QtWidgets import QWidget, QMainWindow, QStackedWidget, QPushButton
 from PySide6.QtGui import QIcon
+from PySide6.QtWidgets import QMainWindow, QPushButton, QStackedWidget, QWidget
+
 
 class NavButton(QPushButton):
     def __init__(self, stack: QStackedWidget, main_window: QMainWindow, nav_to: str, icon: str, *args, **kwargs):

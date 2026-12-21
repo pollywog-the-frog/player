@@ -1,9 +1,10 @@
-from PySide6.QtWidgets import QWidget, QHBoxLayout, QStackedWidget, QMainWindow
 from PySide6.QtCore import Signal
+from PySide6.QtWidgets import QHBoxLayout, QMainWindow, QStackedWidget, QWidget
 
+from Player.ui.components.direct_url_button import DirectUrlButton
 from Player.ui.components.home_button import HomeButton
 from Player.ui.components.search_button import SearchButton
-from Player.ui.components.direct_url_button import DirectUrlButton
+
 
 class NavBar(QWidget):
     buttonClicked = Signal()

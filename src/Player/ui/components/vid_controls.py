@@ -1,12 +1,20 @@
-from PySide6.QtWidgets import QWidget, QMainWindow, QVBoxLayout, QHBoxLayout, QPushButton, QLabel
 from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
+    QHBoxLayout,
+    QLabel,
+    QMainWindow,
+    QPushButton,
+    QVBoxLayout,
+    QWidget,
+)
 
 from Player.core.mpvstatus import MpvStatus
 from Player.core.qtmpvstatus import QtMpvStatus
-from Player.ui.components.playpausebutton import PlayPauseButton
-from Player.ui.components.forward_button import ForwardButton
 from Player.ui.components.backward_button import BackwardButton
+from Player.ui.components.forward_button import ForwardButton
+from Player.ui.components.playpausebutton import PlayPauseButton
 from Player.ui.components.vid_control_bar import VideoControlBar
+
 
 class VideoControls(QWidget):
     def __init__(self, main_window: QMainWindow, status: QtMpvStatus, **kwargs):

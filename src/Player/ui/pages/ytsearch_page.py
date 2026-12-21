@@ -1,6 +1,5 @@
-from PySide6.QtWidgets import QWidget, QStackedWidget, QMainWindow
+from PySide6.QtWidgets import QMainWindow, QStackedWidget, QWidget
 
-from Player.ui.components.nav_bar import NavBar
 
 class YTSearchPage(QWidget):
     def __init__(self, stack: QStackedWidget, main_window: QMainWindow):

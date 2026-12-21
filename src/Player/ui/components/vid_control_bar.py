@@ -1,13 +1,13 @@
-from mpv import MPV
-
 from datetime import timedelta
 
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QSlider
+from mpv import MPV
 from PySide6.QtCore import Qt, Slot
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QSlider, QVBoxLayout, QWidget
 
-from Player.core.qtmpvstatus import QtMpvStatus
 from Player.core.mediastream import MediaStream
+from Player.core.qtmpvstatus import QtMpvStatus
 from Player.ui.components.vid_slider import VideoSlider
+
 
 class VideoControlBar(QWidget):
 

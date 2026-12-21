@@ -1,55 +1,53 @@
-from PySide6.QtWidgets import QMainWindow, QVBoxLayout, QWidget, QStackedWidget
-from PySide6.QtCore import Qt, Slot, QRect, QPoint
-from PySide6.QtGui import QResizeEvent
+# AMDG
 
-from Player.ui.pages.home_page import HomePage
-from Player.ui.pages.ytsearch_page import YTSearchPage
-from Player.ui.pages.direct_url_page import DirectURLPage
-from Player.ui.components.nav_bar import NavBar
-from Player.ui.components.display_frame import DisplayFrame
-from Player.core.mpv_widgets import MpvDisplay
+from mpv import MPV
+from PySide6.QtCore import QPoint, QRect, Qt, Slot
+from PySide6.QtGui import QResizeEvent
+from PySide6.QtWidgets import QMainWindow, QStackedWidget, QVBoxLayout, QWidget
+
 from Player.core.mpv_widgets import MpvControls
 from Player.core.mpvstatus import MpvStatus
 from Player.core.qtmpvstatus import QtMpvStatus
+from Player.ui.components.display_frame import DisplayFrame
+from Player.ui.components.nav_bar import NavBar
+from Player.ui.pages.direct_url_page import DirectURLPage
+from Player.ui.pages.home_page import HomePage
+from Player.ui.pages.ytsearch_page import YTSearchPage
 
-from mpv import MPV
-
-import time
 
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
+        # Set window specs
         self.setWindowTitle("Player")
         self.resize(800, 600)
+
         # Set Focus policy
         self.setFocusPolicy(Qt.StrongFocus)
 
-        # import locale
+        # import locale and set for mpv
         import locale
-
-        # Set locale for MPV
         locale.setlocale(locale.LC_NUMERIC, 'C')
 
         # Initialize _player
         self._player = MPV(
-            ytdl=True,
             log_handler=print,
             loglevel='debug',
             hwdec='auto-safe',
             vo='libmpv',
         )
-        
+
         # Define controls
         self.controls = MpvControls(mpv_instance=self._player)
-        
+
         # Define status objects
         self.status = MpvStatus(instance=self._player)
         self.qtstatus = QtMpvStatus(mpv_instance=self._player, parent=self)
-        
+
         # Define core widget arrangement
         central_widget = QWidget()
         self.setCentralWidget(central_widget)
-        
+
         # Define the v_layout
         self.v_layout = QVBoxLayout(central_widget)
 
@@ -76,7 +74,7 @@ class MainWindow(QMainWindow):
         self.stack.addWidget(self.home_page)
         self.stack.addWidget(self.ytsearch_page)
         self.stack.addWidget(self.direct_url_page)
-        
+
         # Add widgets to v_layout
         self.v_layout.addWidget(self.stack)
 
@@ -86,9 +84,10 @@ class MainWindow(QMainWindow):
         # Set stack to home_page
         self.stack.setCurrentWidget(self.home_page)
 
-        # Throw nav_bar on top 
+        # Throw nav_bar on top
         self.nav_bar.raise_()
-    
+
+    # Def func to cycle fullscreen
     @Slot()
     def _cycle_fullscreen(self):
         if self.isFullScreen():
@@ -96,6 +95,7 @@ class MainWindow(QMainWindow):
         else:
             self.showFullScreen()
 
+    # Def func to cycle visiblity of display
     @Slot(bool)
     def cycle_display_show(self, val):
         if val:
@@ -108,6 +108,7 @@ class MainWindow(QMainWindow):
         else:
             self.display_frame.hide()
 
+    # Def func to cycle the display to/from fullwindow
     def _cycle_display_fullwindow(self):
         if self.display_frame.rect() == self.rect():
             self.display_frame.setGeometry(
@@ -120,25 +121,26 @@ class MainWindow(QMainWindow):
             self.display_frame.setGeometry(self.rect())
             self.nav_bar.raise_()
 
+    # Def a func that only exits the display from fullwindow view (not sure that this is necessary)
     @Slot()
     def _exit_display_fullwindow(self):
         if self.display_frame.isFullWindow():
             self._cycle_display_fullwindow()
 
+    # Handle a double click event
     @Slot()
     def _handle_display_double_clicked(self) -> None:
-        if not self.display_frame.rect() == self.rect():
+        if self.display_frame.rect() != self.rect():
             self._cycle_display_fullwindow()
         elif self.display_frame.rect() == self.rect() and not self.isFullScreen():
             self.showFullScreen()
         elif self.display_frame.rect() == self.rect() and self.isFullScreen():
             self.showNormal()
 
+    # Handle a key press event
     def keyPressEvent(self, event):
         print(f"\033[96m{event.key()}\033[0m")
-        if self.isFullScreen() and event.key() == Qt.Key_Escape:
-            self._cycle_fullscreen()
-        elif not self.isFullScreen() and event.key() == Qt.Key_F:
+        if self.isFullScreen() and event.key() == Qt.Key_Escape or not self.isFullScreen() and event.key() == Qt.Key_F:
             self._cycle_fullscreen()
         elif event.key() == Qt.Key_Space:
             self.controls.cycle_pause()
@@ -149,6 +151,7 @@ class MainWindow(QMainWindow):
         else:
             return super().keyPressEvent(event)
 
+    # Handle resize events
     def resizeEvent(self, event: QResizeEvent):
         old_rect = QRect(QPoint(0, 0), event.oldSize())
         new_rect = QRect(QPoint(0, 0), event.size())
@@ -156,7 +159,7 @@ class MainWindow(QMainWindow):
         if self.display_frame.rect() == old_rect:
             print("\033[96m\nresizeEvent passed first condition\n\033[0m")
             self.display_frame.setGeometry(new_rect)
-        elif not self.display_frame.rect() == old_rect:
+        elif self.display_frame.rect() != old_rect:
             print("\033[96m\nresizeEvent passed second condition\n\033[0m")
             self.display_frame.setGeometry(
                 new_rect.width() - self.display_frame.minimumWidth() - 7,

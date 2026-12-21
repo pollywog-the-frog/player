@@ -1,11 +1,12 @@
-from PySide6.QtWidgets import QMainWindow, QPushButton, QStackedWidget
 from PySide6.QtCore import Slot
 from PySide6.QtGui import QMouseEvent
+from PySide6.QtWidgets import QMainWindow, QPushButton, QStackedWidget
 
 from Player.core.mediastream import MediaStream
+from Player.core.mpv_widgets import MpvDisplay
 from Player.core.mpvstatus import MpvStatus
 from Player.core.qtmpvstatus import QtMpvStatus
-from Player.core.mpv_widgets import MpvDisplay
+
 
 class NowPlaying(QPushButton):
     def __init__(self, status: MpvStatus, qtstatus: QtMpvStatus, stack: QStackedWidget, main_window: QMainWindow, *args, **kwargs):
